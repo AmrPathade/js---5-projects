@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html,body{
+            height: 100%;
+            width: 100%;
+        }
+        #main{
+            height: 100%;
+            width: 100%;
+            color: white;
+            background-color: black;
+        }
+        .cursor{
+            height: 60px;
+            width: 60px;
+            background-color: white;
+            border: none;
+            border-radius: 50%;
+
+            transition: all linear 0.3s;
+            position: absolute;
+        }
+        h1{
+            font-size: 10vw;
+            top: 50%;
+            position: absolute;
+            mix-blend-mode: difference;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body>
+    <div id="main">
+        <div class="cursor"></div>
+        <h1>AMAR </h1>
+    </div>
+    <script>
+        var main = document.querySelector('#main')
+        var cursor = document.querySelector('.cursor')
+
+        main.addEventListener('mousemove', function(dets){
+            cursor.style.left = dets.x + 'px';
+            cursor.style.top = dets.y + 'px';
+        })
+    </script>
+</body>
+</html>

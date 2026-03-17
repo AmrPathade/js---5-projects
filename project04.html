@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: white;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100;
+        }
+
+        #main {
+            height: 100%;
+            position: relative;
+            width: 1005;
+            background-color: black;
+        }
+
+        .elem {
+            height: 130px;
+            width: 100%;
+            border-bottom: 2px solid white;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* position: relative; */
+        }
+
+        .elem h1 {
+            font-size: 8vw;
+            z-index: 9;
+            mix-blend-mode: difference;
+        }
+
+        .elem img {
+            height: 100px;
+            width: 100px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+            position: absolute;
+            opacity: 0;
+            transition: all ease 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+        <div class="elem">
+            <h1>Open1oer</h1>
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8bW9kZWx8ZW58MHx8MHx8fDA%3D"
+                alt="">
+        </div>
+
+        <div class="elem">
+            <h1>Open UI </h1>
+           <img src="https://plus.unsplash.com/premium_photo-1723637950023-6896d229464c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwxMXx8fGVufDB8fHx8fA%3D%3D" alt="">
+        </div>
+
+        <div class="elem">
+            <h1>System I n</h1>
+
+            <img src="https://images.unsplash.com/photo-1773558058275-13aa691252e0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw0MXx8fGVufDB8fHx8fA%3D%3D" alt="">
+        </div>
+
+        <div class="elem">
+            <h1>Open </h1>
+            <img src="https://images.unsplash.com/photo-1773394343278-21f63954867e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHw0Nnx8fGVufDB8fHx8fA%3D%3D" alt="">
+        </div>
+    </div>
+
+    <script>
+        var elem = document.querySelectorAll('.elem')
+        // var image = document.querySelectorAll('.elem img')
+
+        elem.forEach(function (val) {
+            console.log(val.childNodes[3])
+            val.addEventListener('mouseenter', function () {
+                val.childNodes[3].style.opacity = 1
+            })
+            val.addEventListener('mouseleave', function () {
+                val.childNodes[3].style.opacity = 0
+            })
+
+            val.addEventListener('mousemove',function(dets){
+                val.childNodes[3].style.left = dets.x+'px'
+                // val.childNodes[3].style.top = dets.y+'px'
+            })
+        })
+
+    </script>
+</body>
+
+</html>
